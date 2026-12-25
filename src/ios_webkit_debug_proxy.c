@@ -605,12 +605,13 @@ iwdp_status iwdp_iwi_close(iwdp_t self, iwdp_iwi_t iwi) {
       iport->iwi = NULL;
     }
   }
-  // free pages
+  // free pages, and clear the pointers to them from our clients
   ht_t ipage_ht = iwi->page_num_to_ipage;
   iwdp_ipage_t *ipages = (iwdp_ipage_t *)ht_values(ipage_ht);
   ht_clear(ipage_ht);
   iwdp_ipage_t *ipp;
   for (ipp = ipages; *ipp; ipp++) {
+    iwdp_stop_devtools(*ipp);
     iwdp_ipage_free((iwdp_ipage_t)*ipp);
   }
   free(ipages);
